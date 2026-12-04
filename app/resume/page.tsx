@@ -12,7 +12,6 @@ export default function ResumePage() {
       <header className="flex flex-wrap items-end justify-between gap-6 pt-16 sm:pt-24">
         <div>
           <h1 className="font-display text-[clamp(3rem,9vw,6.5rem)] text-forest">Resume</h1>
-          <p className="mt-4 max-w-[50ch] text-lg">One page: education, Formula SAE, research and projects.</p>
         </div>
         {available && (
           <a
