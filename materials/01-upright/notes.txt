@@ -4,6 +4,7 @@
 
 title: Suspension Upright
 org: Berkeley Formula Racing
+logo: uc-berkeley.svg
 role: Dynamics engineer
 year: 2026
 dates: Aug 2026 – present

@@ -4,6 +4,7 @@
 
 title: Verity
 org: Y Combinator AI wearables hackathon
+logo: y-combinator.svg
 role: Hardware + product
 year: 2026
 dates: Nov 2026

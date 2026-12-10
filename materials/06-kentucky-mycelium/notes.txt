@@ -4,6 +4,7 @@
 
 title: Mycelium Biomaterials Research
 org: Barzee Bioprocessing Laboratory, University of Kentucky
+logo: university-of-kentucky.svg
 role: Biofabrication engineering intern
 year: 2026
 dates: May – Aug 2026

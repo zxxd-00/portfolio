@@ -37,6 +37,8 @@ export type CampContent = Camp & {
 export type Project = Omit<ProjectBase, "camps"> & {
   /** Human-readable time span, e.g. "Aug 2026 – present" (notes.txt "dates:"); falls back to year. */
   dates: string;
+  /** Organization logo from materials/logos/ (notes.txt "logo:"), if any. */
+  logo?: string;
   camps: CampContent[];
   cover?: Media;
   gallery: Media[];
@@ -249,6 +251,7 @@ export function getProject(base: ProjectBase): Project {
     role: m.role ?? base.role,
     year: m.year ?? base.year,
     dates: m.dates ?? m.year ?? base.year,
+    logo: m.logo && fs.existsSync(path.join(MATERIALS, "logos", m.logo)) ? `/materials/logos/${encodeURIComponent(m.logo)}` : undefined,
     location: m.location ?? base.location,
     coords: m.coords ?? base.coords,
     tools: m.tools ? m.tools.split(",").map((t) => t.trim()).filter(Boolean) : base.tools,

@@ -4,6 +4,7 @@
 
 title: Traffic Incident Detection
 org: REACTOR Lab, Iowa State University
+logo: iowa-state.svg
 role: Computer vision engineering intern
 year: 2025
 dates: Summer 2025
