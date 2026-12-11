@@ -4,7 +4,7 @@
 
 title: Strain Gauge Data Acquisition
 org: Berkeley Formula Racing
-logo: uc-berkeley.svg
+logo: berkeley-formula-racing.png
 role: Dynamics engineer
 year: 2026
 dates: Aug 2026 – present

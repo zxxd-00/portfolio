@@ -85,17 +85,18 @@ export default function Home() {
                 href={`/projects/${p.slug}`}
                 className="group grid gap-x-8 gap-y-3 py-7 md:grid-cols-[9.5rem_1fr_14rem] md:items-start"
               >
-                <span className="flex flex-col gap-3 md:pt-1.5">
+                {/* Logo column: vertically centered between the row's dividing lines. */}
+                <span className="flex items-center md:self-stretch">
+                  {p.logo && (
+                    <img src={p.logo} alt={p.org} className="h-14 w-auto max-w-[9.5rem] object-contain object-left" loading="lazy" />
+                  )}
+                </span>
+                <span>
                   <span className="meta flex items-center gap-3 text-ink-soft">
                     <span aria-hidden className="h-4 w-2.5 border-[1.5px] border-blaze bg-paper transition-colors group-hover:border-ink group-hover:bg-blaze" />
                     WPT {meta.wpt}
                   </span>
-                  {p.logo && (
-                    <img src={p.logo} alt={p.org} className="h-11 w-auto max-w-[9.5rem] object-contain object-left" loading="lazy" />
-                  )}
-                </span>
-                <span>
-                  <span className="font-display block text-3xl text-forest group-hover:text-ink sm:text-4xl">{p.title}</span>
+                  <span className="font-display mt-2 block text-3xl text-forest group-hover:text-ink sm:text-4xl">{p.title}</span>
                   <span className="mt-2 block max-w-[60ch] text-ink-soft">{p.summary}</span>
                 </span>
                 <span className="meta text-ink-soft md:pt-2 md:text-right">
