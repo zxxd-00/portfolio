@@ -69,7 +69,7 @@ export default function Home() {
               className="inline-flex items-center gap-2.5 border-[1.5px] border-forest px-4 py-2 font-medium text-forest transition-colors hover:bg-forest hover:text-paper"
             >
               <span aria-hidden className="h-3.5 w-2 border border-ink bg-blaze" />
-              Download my resume
+              View my resume
             </Link>
           </div>
           </div>
