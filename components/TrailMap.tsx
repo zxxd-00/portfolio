@@ -13,6 +13,7 @@ export type Waypoint = {
   summary: string;
   coords: string;
   cover?: string;
+  logo?: string;
 };
 
 type Pt = { x: number; y: number; bottom: number };
@@ -128,38 +129,42 @@ export function TrailMap({ waypoints }: { waypoints: Waypoint[] }) {
           const right = i % 2 === 1;
           const isReached = i <= reached;
           return (
-            <li key={w.slug} id={w.slug} className={`relative scroll-mt-24 pl-12 md:w-[52%] md:pl-16 ${right ? "md:ml-[44%]" : "md:ml-[4%]"}`}>
+            <li key={w.slug} id={w.slug} className={`relative scroll-mt-24 pl-10 md:w-[52%] md:pl-12 ${right ? "md:ml-[44%]" : "md:ml-[4%]"}`}>
               <span
                 ref={(el) => { markers.current[i] = el; }}
                 aria-hidden
-                className={`absolute top-0.5 left-0 h-6 w-3.5 border-[1.5px] transition-colors duration-500 ${
+                className={`absolute top-6 left-0 h-6 w-3.5 border-[1.5px] transition-colors duration-500 ${
                   isReached ? "border-ink bg-blaze" : "border-blaze bg-paper"
                 }`}
               />
-              <p className="meta text-ink-soft">
-                WPT {w.wpt} · EL. {w.elevation} FT · {w.title.toUpperCase()}
-              </p>
-              <h2 className="font-display mt-3 text-[clamp(2.25rem,5vw,3.6rem)] text-forest">
-                <Link href={`/projects/${w.slug}`} className="hover:text-ink">
-                  {w.title}
-                </Link>
-              </h2>
-              <p className="mt-2 text-ink-soft">
-                {w.org} · {w.dates} · {w.role}
-              </p>
-              <p className="mt-4 max-w-[58ch]">{w.summary}</p>
-              {w.cover && (
-                // Fixed frame, whole image shown and centered: portrait and landscape covers are never cropped.
-                <div className="mt-6 flex aspect-[16/10] w-full max-w-lg items-center justify-center border border-ink/20 bg-paper-deep/40 p-2">
-                  <img src={w.cover} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
-                </div>
-              )}
-              <p className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                <Link href={`/projects/${w.slug}`} className="link font-medium text-forest">
-                  Learn More
-                </Link>
-                {w.coords !== "—" && <span className="meta text-ink-soft">{w.coords}</span>}
-              </p>
+              {/* The whole entry is one link, framed like a card so it reads as clickable. */}
+              <Link
+                href={`/projects/${w.slug}`}
+                className="group block border border-ink/20 bg-paper/80 p-5 transition-[border-color,background-color,box-shadow] hover:border-ink hover:bg-paper hover:shadow-[6px_6px_0_var(--color-forest)] focus-visible:border-ink sm:p-6"
+              >
+                <span className="flex items-start justify-between gap-4">
+                  <span className="meta whitespace-nowrap text-ink-soft">
+                    WPT {w.wpt} · EL. {w.elevation} FT
+                    <span className="block">{w.dates}</span>
+                  </span>
+                  {w.logo && <img src={w.logo} alt={w.org} loading="lazy" className="h-7 w-auto max-w-[5rem] shrink-0 object-contain sm:h-10 sm:max-w-[7rem]" />}
+                </span>
+                <h3 className="font-display mt-3 text-[clamp(2.1rem,4.6vw,3.3rem)] text-forest group-hover:text-ink">{w.title}</h3>
+                <span className="mt-1 block text-ink-soft">
+                  {w.org} · {w.role}
+                </span>
+                <span className="mt-4 block max-w-[58ch]">{w.summary}</span>
+                {w.cover && (
+                  // Fixed frame, whole image shown and centered: portrait and landscape covers are never cropped.
+                  <span className="mt-6 flex aspect-[16/10] w-full items-center justify-center overflow-hidden border border-ink/15 bg-paper-deep/40 p-2">
+                    <img src={w.cover} alt="" loading="lazy" className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]" />
+                  </span>
+                )}
+                <span className="mt-6 inline-flex items-center gap-3 border-[1.5px] border-forest bg-forest px-5 py-2.5 font-medium text-paper transition-colors group-hover:border-ink group-hover:bg-ink">
+                  View Project
+                  <span aria-hidden className="transition-transform group-hover:translate-x-1">&rarr;</span>
+                </span>
+              </Link>
             </li>
           );
         })}

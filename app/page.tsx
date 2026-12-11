@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
+import { RouteOverview } from "@/components/RouteOverview";
+import { TrailMap, type Waypoint } from "@/components/TrailMap";
 import { getAllProjects, getHeadshot } from "@/lib/materials";
 import { formatFt, waypointMeta } from "@/lib/projects";
 
@@ -7,7 +9,23 @@ import { formatFt, waypointMeta } from "@/lib/projects";
 export default function Home() {
   const projects = getAllProjects();
   const headshot = getHeadshot();
-  const featured = projects.map((project, i) => ({ project, meta: waypointMeta(i) }));
+  const waypoints: Waypoint[] = projects.map((p, i) => {
+    const m = waypointMeta(i);
+    return {
+      slug: p.slug,
+      wpt: m.wpt,
+      elevation: formatFt(m.elevation),
+      title: p.title,
+      org: p.org,
+      dates: p.dates,
+      role: p.role,
+      summary: p.summary,
+      coords: p.coords,
+      logo: p.logo,
+      // Video covers show their poster frame as the thumbnail.
+      cover: p.cover ? (p.cover.kind === "video" ? p.cover.poster : p.cover.src) : undefined,
+    };
+  });
 
   return (
     <>
@@ -47,13 +65,6 @@ export default function Home() {
           {/* Actions, set apart from the blurb: smaller, outlined, on their own rule. */}
           <div className="flex flex-wrap gap-3 border-t border-ink/15 pt-6 text-base">
             <Link
-              href="/projects"
-              className="inline-flex items-center gap-2.5 border-[1.5px] border-forest px-4 py-2 font-medium text-forest transition-colors hover:bg-forest hover:text-paper"
-            >
-              <span aria-hidden className="h-3.5 w-2 border border-ink bg-blaze" />
-              Walk the full trail
-            </Link>
-            <Link
               href="/resume"
               className="inline-flex items-center gap-2.5 border-[1.5px] border-forest px-4 py-2 font-medium text-forest transition-colors hover:bg-forest hover:text-paper"
             >
@@ -65,51 +76,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="featured" className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink/80 pb-4">
-          <h2 id="featured" className="font-display text-4xl text-forest sm:text-5xl">
+      <section aria-labelledby="trail-heading" id="trail" className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-8">
+        <div className="border-b-2 border-ink/80 pb-4">
+          <h2 id="trail-heading" className="font-display text-4xl text-forest sm:text-5xl">
             Featured Waypoints
           </h2>
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-3 border-[1.5px] border-forest bg-forest px-5 py-2.5 font-medium text-paper transition-colors hover:border-ink hover:bg-ink"
-          >
-            <span aria-hidden className="h-4 w-2.5 border border-paper bg-blaze" />
-            See all projects
-          </Link>
         </div>
-        <ol>
-          {featured.map(({ project: p, meta }) => (
-            <li key={p.slug} className="border-b border-ink/15">
-              <Link
-                href={`/projects/${p.slug}`}
-                className="group grid gap-x-8 gap-y-3 py-7 md:grid-cols-[9.5rem_1fr_14rem] md:items-start"
-              >
-                {/* Logo column: vertically centered between the row's dividing lines. */}
-                <span className="flex items-center md:self-stretch md:justify-center">
-                  {p.logo && (
-                    <img src={p.logo} alt={p.org} className="h-14 w-auto max-w-[9.5rem] object-contain object-left md:object-center" loading="lazy" />
-                  )}
-                </span>
-                <span>
-                  <span className="meta flex items-center gap-3 text-ink-soft">
-                    <span aria-hidden className="h-4 w-2.5 border-[1.5px] border-blaze bg-paper transition-colors group-hover:border-ink group-hover:bg-blaze" />
-                    WPT {meta.wpt}
-                  </span>
-                  <span className="font-display mt-2 block text-3xl text-forest group-hover:text-ink sm:text-4xl">{p.title}</span>
-                  <span className="mt-2 block max-w-[60ch] text-ink-soft">{p.summary}</span>
-                </span>
-                <span className="meta text-ink-soft md:pt-2 md:text-right">
-                  {p.org}
-                  <br />
-                  EL. {formatFt(meta.elevation)} FT
-                  <br />
-                  {p.coords}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <p className="mt-6 flex items-center gap-3 text-lg">
+          <span aria-hidden className="h-5 w-3 shrink-0 border-[1.5px] border-ink bg-blaze" />
+          Each waypoint is a full project write-up. Click any one to see the design, testing, and results.
+        </p>
+        <RouteOverview stops={waypoints.map(({ slug, wpt, title, dates, org }) => ({ slug, wpt, title, dates, org }))} />
+        <TrailMap waypoints={waypoints} />
       </section>
     </>
   );

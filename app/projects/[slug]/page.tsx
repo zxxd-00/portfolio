@@ -213,7 +213,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   return (
     <article className="mx-auto max-w-6xl px-4 sm:px-8">
       <header className="pt-10 sm:pt-12">
-        <Link href="/projects" className="link meta text-ink-soft">Back to the trail</Link>
+        <Link href="/#trail" className="link meta text-ink-soft">Back to the trail</Link>
         {isDev && p.draft && (
           <p className="meta mt-4 block w-fit border border-blaze px-2 py-1 text-blaze">
             Placeholder copy. Write notes in materials/{p.dir}/notes.txt
