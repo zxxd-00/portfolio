@@ -86,9 +86,9 @@ export default function Home() {
                 className="group grid gap-x-8 gap-y-3 py-7 md:grid-cols-[9.5rem_1fr_14rem] md:items-start"
               >
                 {/* Logo column: vertically centered between the row's dividing lines. */}
-                <span className="flex items-center md:self-stretch">
+                <span className="flex items-center md:self-stretch md:justify-center">
                   {p.logo && (
-                    <img src={p.logo} alt={p.org} className="h-14 w-auto max-w-[9.5rem] object-contain object-left" loading="lazy" />
+                    <img src={p.logo} alt={p.org} className="h-14 w-auto max-w-[9.5rem] object-contain object-left md:object-center" loading="lazy" />
                   )}
                 </span>
                 <span>
