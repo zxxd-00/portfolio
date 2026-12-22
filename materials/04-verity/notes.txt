@@ -12,10 +12,10 @@ location: San Francisco, CA
 coords: 37.7585° N, 122.3890° W
 tools: Vexo band, Camera, Computer vision, Audio detection, 3D printing
 cover: video of it working.MOV | The prototype on the wrist, logging a live session
-summary: A wearable built at a Y Combinator AI hackathon that pairs a camera with a Vexo band to turn hands-on engineering work into a verified digital record. It identifies which fastener is being torqued and uses the torque wrench's beep to confirm each one reached spec, replacing manual sign-off checklists that are slow, error-prone and impossible to audit.
+summary: A wearable built at a Y Combinator AI hackathon that pairs a camera with a Vexo band to turn hands-on engineering work into a verified digital record. It identifies which fastener is being torqued and uses the torque wrench's beep to confirm each one reached spec. Drawing on my Formula Racing experience, I identified the problem, brought a 3D printer to design and print the enclosure on site, and soldered the electronics on our band.
 
 [problem]
-On an engineering floor, critical steps like torquing bolts are tracked with manual checklists. They're filled in after the fact, depend on memory, and are easy to get wrong, so there's no reliable proof the work was done to spec.
+The idea came from my experience on Berkeley Formula Racing. On an engineering floor, critical steps like torquing bolts are tracked with manual checklists. They're filled in after the fact, depend on memory, and are easy to get wrong, so there's no reliable proof the work was done to spec.
 
 [requirements]
 - Hands-free, with nothing to press or fill in
@@ -26,14 +26,18 @@ On an engineering floor, critical steps like torquing bolts are tracked with man
 [hand-calcs]
 label: How it works
 A camera and a Vexo band capture the work from the technician's point of view. The system identifies which bolt is being torqued, listens for the torque wrench's beep to confirm it reached spec, and logs each bolt to a live session with an evidence timeline.
-image: enclosure with hardware inside.heic | Wearable housing with the camera and electronics
 
 [fea]
 label: Demo
 The demo task was tightening the bolts on a wheel. As each bolt was torqued, the dashboard marked it on a wheel diagram and logged the confirmation, building a complete record of the job without a checklist.
 
 [iterations]
-skip
+label: My Role
+I focused on the problem and the hardware:
+- Identified the problem from my experience torquing and checking fasteners on Berkeley Formula Racing
+- Brought a 3D printer to the hackathon, then designed and printed the wearable enclosure on site
+- Soldered the electronics on our band
+image: enclosure with hardware inside.heic | The enclosure I designed and printed, with the camera and electronics inside
 
 [results]
 label: Outcome
