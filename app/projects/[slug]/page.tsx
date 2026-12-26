@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ElevationProfile, type ProfileCamp } from "@/components/ElevationProfile";
 import { ModelViewer } from "@/components/ModelViewer";
+import { PivotForces } from "@/components/PivotForces";
 import { getProjectBySlug, type CampContent, type Media } from "@/lib/materials";
 import { CAMP_NAMES, TRAIL, formatFt, waypointMeta } from "@/lib/projects";
 
@@ -280,6 +281,16 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <h2 id="h-model" className="font-display mt-2 text-3xl text-forest">Explore in 3D</h2>
           </div>
           <ModelViewer models={p.models} title={p.title} folder={p.dir} short />
+        </section>
+      )}
+
+      {p.slug === "bell-crank" && (
+        <section aria-labelledby="h-load" className="mt-12 grid gap-6 border-t border-ink/20 pt-6 lg:grid-cols-[14rem_1fr] lg:gap-16">
+          <div>
+            <p className="meta text-ink-soft">Load case</p>
+            <h2 id="h-load" className="font-display mt-2 text-3xl text-forest">Forces at the Pivot</h2>
+          </div>
+          <PivotForces />
         </section>
       )}
 
