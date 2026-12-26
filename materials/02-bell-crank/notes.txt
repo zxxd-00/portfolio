@@ -13,17 +13,17 @@ location: Berkeley, CA
 coords: 37.8719° N, 122.2585° W
 tools: SolidWorks, SolidWorks Simulation, Z88Arion
 cover: final_upright_image.png | The bell crank assembly
-summary: The bell crank transfers pushrod load into the damper and sets the suspension's motion ratio. I designed it in SolidWorks, used topology optimization to remove material that wasn't carrying load, and iteratively validated the final geometry with FEA to confirm it stayed within stress limits at a lower mass.
+summary: The bell crank transfers pull rod load into the damper and sets the suspension's motion ratio. I designed it in SolidWorks, used topology optimization to remove material that wasn't carrying load, and iteratively validated the final geometry with FEA to confirm it stayed within stress limits at a lower mass. The final 7075-T6 aluminum part weighs 0.22 lb, down from 0.455 lb for the initial block, with a factor of safety of 2.9.
 
 video-crop: topology optimization.mp4 | 1884:700:0:218
 
 [problem]
-The bell crank links the pushrod to the damper. Its geometry sets the suspension's motion ratio, and it has to carry the pushrod load without flexing while staying as light as possible.
+The bell crank links the pull rod to the damper. Its geometry sets the suspension's motion ratio, and it has to carry the pull rod load without flexing while staying as light as possible.
 
 [requirements]
-- Set the motion ratio between pushrod and damper
+- Set the motion ratio between pull rod and damper
 - Fit between the chassis tubes
-- Carry the pushrod load with margin
+- Carry the pull rod load with margin
 - Keep mass to a minimum
 
 [hand-calcs]
@@ -38,10 +38,16 @@ image: stress fea.png | Von Mises stress
 image: factor of safety fea.png | Factor of safety
 
 [iterations]
-skip
+label: Material
+I chose 7075-T6 aluminum for its strength-to-weight ratio, and because it machines well and is readily available.
 
 [results]
 label: Final design
-The finished bell crank, assembled with its fasteners and mounted on the chassis between the pushrod and the damper.
-image: rocker_on_chassis2.png | The bell crank between the pushrod and the damper
-image: rocker_on_chassis1.png | Bell crank, pushrod and damper on the chassis
+Topology optimization cut the part's mass by more than half, and FEA confirmed it still carries the pull rod load with margin.
+- Mass: 0.455 lb initial block → 0.22 lb final part
+- Material: 7075-T6 aluminum
+- Factor of safety: 2.9 (von Mises)
+
+The finished bell crank, assembled with its fasteners and mounted on the chassis between the pull rod and the damper.
+image: rocker_on_chassis2.png | The bell crank between the pull rod and the damper
+image: rocker_on_chassis1.png | Bell crank, pull rod and damper on the chassis

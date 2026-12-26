@@ -35,6 +35,6 @@ skip
 
 [results]
 label: Final design
-I chose the material by comparing aluminum, steel and titanium on strength-to-weight and stiffness, validated the design with FEA, and wrote the manufacturing plan, including the BOM and design tolerances.
+The result is a design ready for manufacture. I chose the material by comparing aluminum, steel and titanium on strength-to-weight and stiffness, validated the design with FEA, and wrote the manufacturing plan, including the BOM and design tolerances.
 image: upright front view.png | Front view
 image: upright assembled with wheel.png | Assembled inside the wheel

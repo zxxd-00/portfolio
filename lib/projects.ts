@@ -122,19 +122,19 @@ export const PROJECTS: ProjectBase[] = [
     coords: BERKELEY,
     tools: ["SolidWorks", "Ansys"],
     summary:
-      "The bell crank turns pushrod travel into damper travel. Its geometry sets the motion ratio, so the part is both a structural problem and a kinematics problem.",
+      "The bell crank turns pull rod travel into damper travel. Its geometry sets the motion ratio, so the part is both a structural problem and a kinematics problem.",
     draft: true,
     camps: camps({ calcs: "Geometry & hand calcs" }, {
       problem:
         "The bell crank needs a motion ratio that suits the chosen spring and damper, while staying stiff enough that the ratio doesn't drift under load.",
       requirements: "Set by the suspension kinematics, damper selection and the space available on the chassis.",
       calcs:
-        "Pivot location and arm lengths were set from the target motion ratio, then pushrod force was resolved into pivot and damper reactions.",
-      analysis: "Static structural analysis at peak pushrod load, focusing on the pivot bore and arm roots.",
+        "Pivot location and arm lengths were set from the target motion ratio, then pull rod force was resolved into pivot and damper reactions.",
+      analysis: "Static structural analysis at peak pull rod load, focusing on the pivot bore and arm roots.",
       iterations: "Pocketing and arm profile changes to remove mass without letting deflection change the motion ratio.",
       results: "Add final mass, motion ratio and safety factor to notes.txt under [results].",
     }, {
-      requirements: ["Hit the target motion ratio", "Fit within chassis packaging", "Survive peak pushrod load", "Minimize mass"],
+      requirements: ["Hit the target motion ratio", "Fit within chassis packaging", "Survive peak pull rod load", "Minimize mass"],
     }),
   },
   {

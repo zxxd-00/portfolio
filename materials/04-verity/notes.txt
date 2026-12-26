@@ -41,5 +41,5 @@ image: enclosure with hardware inside.heic | The enclosure I designed and printe
 
 [results]
 label: Outcome
-A working end-to-end demo built within the hackathon: from the technician's hands, to a confirmed torque event, to a logged record.
+A working end-to-end demo built within the hackathon: from the technician's hands, to a confirmed torque event, to a logged record. It showed that torque sign-off can be verified as the work happens, instead of recorded afterwards from memory.
 image: me standing outside yc.JPG | At Y Combinator for the hackathon

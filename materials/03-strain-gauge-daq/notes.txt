@@ -43,6 +43,8 @@ image: assembled_in_car.png | Logger and battery in the car
 
 [results]
 label: Track data
+The team now has measured suspension rod loads from the track instead of estimates, so suspension parts can be checked against real load cases.
+
 Rod forces logged through autocross runs and played back alongside engine speed, speed, gear, throttle, braking, lateral g and shock travel, so each load spike lines up with what the car was doing.
 image: data_dashboard_screenshot.png | Measured rod forces synced with car data
 image: picture of car.JPG | Autocross test day

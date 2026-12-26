@@ -33,5 +33,5 @@ skip
 
 [results]
 label: Outcome
-A working end-to-end system, from live camera feed to a reviewable incident record. Presented as a research poster through the TrACE REU program at the Iowa State Institute for Transportation.
+A working end-to-end system, from live camera feed to a reviewable incident record. Instead of manually watching CCTV feeds, engineers can review flagged incidents by date, type and location. Presented as a research poster through the TrACE REU program at the Iowa State Institute for Transportation.
 image: research poster.png | Research poster (click to open full size)
