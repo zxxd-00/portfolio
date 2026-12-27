@@ -13,7 +13,7 @@ location: Berkeley, CA
 coords: 37.8719° N, 122.2585° W
 tools: SolidWorks, SolidWorks Simulation, Z88Arion
 cover: final_upright_image.png | The bell crank assembly
-summary: The bell crank transfers pull rod load into the damper and sets the suspension's motion ratio. I designed it in SolidWorks, used topology optimization to remove material that wasn't carrying load, and iteratively validated the final geometry with FEA to confirm it stayed within stress limits at a lower mass. The final 7075-T6 aluminum part weighs 0.22 lb, down from 0.46 lb for the initial block, with a factor of safety of 2.9.
+summary: The bell crank transfers pull rod load into the damper and sets the suspension's motion ratio. I designed it in SolidWorks, used topology optimization to remove material that wasn't carrying load, and iteratively validated the final geometry with FEA to confirm it stayed within stress limits at a lower mass. The final 7075-T6 aluminum part weighs 0.22 lb, 52% lighter than the 0.46 lb initial block, with a factor of safety of 2.9.
 
 video-crop: topology optimization.mp4 | 1884:700:0:218
 
@@ -28,12 +28,16 @@ The bell crank links the pull rod to the damper. Its geometry sets the suspensio
 
 [hand-calcs]
 label: Topology optimization
-A topology optimization in Z88Arion showed where material was doing work and where it could come out. That result shaped the cutouts in the final bell crank.
+A topology optimization in Z88Arion showed where material was doing work and where it could come out. That result shaped the cutouts in the final bell crank, cutting its mass by 52%, from 0.46 lb to 0.22 lb.
+- Initial block: 0.46 lb
+- Optimized part: 0.22 lb
+- Mass reduction: 52%
 image: topology optimization.mp4 | Topology optimization in Z88Arion
 
 [fea]
 label: FEA
-A static study in SolidWorks Simulation checked the final design under load, looking at stress through the part and the factor of safety.
+A static study in SolidWorks Simulation checked the optimized design under load. Even with 52% of the mass removed, the part kept a minimum factor of safety of 2.9 (von Mises), so the weight savings came without giving up strength.
+- Minimum factor of safety: 2.9 (von Mises)
 image: stress fea.png | Von Mises stress
 image: factor of safety fea.png | Factor of safety
 
@@ -43,8 +47,8 @@ I chose 7075-T6 aluminum for its strength-to-weight ratio, and because it machin
 
 [results]
 label: Final design
-Topology optimization cut the part's mass by more than half, and FEA confirmed it still carries the pull rod load with margin.
-- Mass: 0.46 lb initial block → 0.22 lb final part
+Topology optimization cut the part's mass by 52%, and FEA confirmed it still carries the pull rod load with margin.
+- Mass: 0.46 lb initial block → 0.22 lb final part (52% lighter)
 - Material: 7075-T6 aluminum
 - Factor of safety: 2.9 (von Mises)
 
