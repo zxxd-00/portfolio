@@ -28,7 +28,7 @@ The bell crank links the pull rod to the damper. Its geometry sets the suspensio
 
 [hand-calcs]
 label: Topology optimization
-A topology optimization in Z88Arion showed where material was doing work and where it could come out. That result shaped the cutouts in the final bell crank, cutting its mass by 52%, from 0.46 lb to 0.22 lb.
+A topology optimization in Z88Arion showed where material was carrying load and where it could come out. That result shaped the cutouts in the final bell crank, bringing it from 0.46 lb as a solid starting shape to 0.22 lb, a 52% reduction.
 - Initial block: 0.46 lb
 - Optimized part: 0.22 lb
 - Mass reduction: 52%
