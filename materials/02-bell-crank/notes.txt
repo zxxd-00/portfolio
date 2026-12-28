@@ -43,7 +43,7 @@ image: factor of safety fea.png | Factor of safety
 
 [iterations]
 label: Material
-I ran a study comparing FEA results for the bell crank in several aluminum alloys and steels. Based on that comparison, I chose 7075-T6 aluminum for its strength-to-weight ratio, and because it machines well and is readily available.
+I ran the bell crank in several aluminum alloys and steels in FEA and compared safety factor against mass. 7075-T6 gave the best balance, with a 2.9 factor of safety at 0.22 lb. We also use it across the car, so I could cut the part from stock we already had.
 
 [results]
 label: Final design
